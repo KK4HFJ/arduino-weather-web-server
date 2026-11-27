@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  arduino-compile:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        fqbn: [arduino:avr:uno, arduino:avr:mega]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.fqbn }}
+          sketch-paths: |
+            - firmware/WeatherWebServer
+          libraries: |
+            - name: Ethernet
+            - name: DHT sensor library
+            - name: Adafruit Unified Sensor
+            - name: Adafruit BMP085 Library
